@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant", ui-serif, Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #17171a;
+  --color-ivory: #faf8f4;
+  --color-paper: #ffffff;
+
+  --color-gold: #b08d57;
+  --color-gold-dark: #8f7143;
+  --color-gold-light: #d9c69f;
+
+  --color-stone: #6b6a63;
+  --color-stone-light: #9a9891;
+  --color-line: #e4e0d6;
+  --color-fog: #f1eee7;
+
+  --color-error: #b3261e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 bg-ink px-6 py-3 text-sm font-medium tracking-wide text-ivory transition-colors duration-200 hover:bg-gold-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-ink px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors duration-200 hover:border-gold-dark hover:text-gold-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] text-gold-dark uppercase;
+  }
+}
